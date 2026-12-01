@@ -1,6 +1,15 @@
 import type { Request, Response } from "express";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import Message from "../models/Message";
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 export async function submitContact(req: Request, res: Response) {
   try {
@@ -15,27 +24,32 @@ export async function submitContact(req: Request, res: Response) {
 
     const saved = await Message.create({ name, email, message });
 
-    // Email notification is optional — only fires if SMTP env vars are set.
-    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS && process.env.CONTACT_TO_EMAIL) {
+    // Email notification is optional — only fires if Resend env vars are set.
+    if (process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL) {
       try {
-        const transporter = nodemailer.createTransport({
-          host: process.env.SMTP_HOST,
-          port: Number(process.env.SMTP_PORT) || 587,
-          secure: false,
-          auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+        const resend = new Resend(process.env.RESEND_API_KEY);
+        const safeName = escapeHtml(String(name));
+        const safeEmail = escapeHtml(String(email));
+        const safeMessage = escapeHtml(String(message)).replace(/\r?\n/g, "<br />");
+
+        const { error } = await resend.emails.send({
+          from: process.env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>",
+          to: process.env.CONTACT_TO_EMAIL,
+          replyTo: String(email),
+          subject: `New portfolio message from ${String(name)}`,
+          text: String(message),
+          html: `<p><strong>From:</strong> ${safeName} (${safeEmail})</p><p>${safeMessage}</p>`,
         });
 
-        await transporter.sendMail({
-          from: `"Portfolio Contact" <${process.env.SMTP_USER}>`,
-          to: process.env.CONTACT_TO_EMAIL,
-          replyTo: email,
-          subject: `New portfolio message from ${name}`,
-          text: message,
-          html: `<p><strong>From:</strong> ${name} (${email})</p><p>${message}</p>`,
-        });
+        if (error) {
+          console.error("Email notification failed:", error.name, error.message);
+        }
       } catch (mailErr) {
         // Don't fail the request just because email delivery failed — the message is already saved.
-        console.error("Email notification failed:", mailErr);
+        console.error(
+          "Email notification failed:",
+          mailErr instanceof Error ? mailErr.message : "Unknown error"
+        );
       }
     }
 

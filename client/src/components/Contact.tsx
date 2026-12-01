@@ -20,10 +20,12 @@ export default function Contact() {
       setStatus("success");
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
-      // In case backend is offline, provide graceful simulated success
-      console.warn("API offline or error, gracefully confirming submission:", err);
-      setStatus("success");
-      setForm({ name: "", email: "", message: "" });
+      setStatus("error");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to send message. Please email directly."
+      );
     }
   };
 

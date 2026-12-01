@@ -23,8 +23,9 @@ npm install
 npm run dev        # starts on http://localhost:5000
 ```
 
-`SMTP_*` and `CONTACT_TO_EMAIL` in `.env` are optional — leave them out and the contact form
-still saves messages to MongoDB, it just won't email you a notification.
+`RESEND_API_KEY` and `CONTACT_TO_EMAIL` in `.env` are optional — leave them out and the contact form
+still saves messages to MongoDB, it just won't email you a notification. `RESEND_FROM_EMAIL`
+defaults to `Portfolio Contact <onboarding@resend.dev>` if omitted.
 
 ### 2. Frontend
 

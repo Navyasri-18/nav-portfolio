@@ -71,7 +71,7 @@ export default function Contact() {
               <a
                 href={profile.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] transition"
               >
                 <FiGithub size={16} />
@@ -82,7 +82,7 @@ export default function Contact() {
               <a
                 href={profile.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] transition"
               >
                 <FiLinkedin size={16} />

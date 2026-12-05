@@ -157,7 +157,7 @@ export default function Projects() {
                     <a
                       href={proj.github}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-text)] transition font-mono text-xs tracking-wider uppercase"
                     >
                       <FiGithub size={14} /> GITHUB
@@ -168,7 +168,7 @@ export default function Projects() {
                     <a
                       href={proj.live}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-text)] transition font-mono text-xs tracking-wider uppercase"
                     >
                       <FiArrowUpRight size={14} /> LIVE
@@ -274,7 +274,7 @@ export default function Projects() {
                     <a
                       href={activeModalProject.github}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[var(--color-text)] hover:text-[var(--color-accent)] transition uppercase"
                     >
                       <FiGithub size={14} aria-hidden="true" /> GITHUB
@@ -284,7 +284,7 @@ export default function Projects() {
                     <a
                       href={activeModalProject.live}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[var(--color-text)] hover:text-[var(--color-accent)] transition uppercase"
                     >
                       <FiArrowUpRight size={14} aria-hidden="true" /> LIVE

@@ -5,19 +5,26 @@ export default function PointerDot() {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(false);
 
   useEffect(() => {
-    // Only enable on devices with fine pointer (mouse / trackpad)
-    const mediaQuery = window.matchMedia("(pointer: fine)");
-    const updatePointerType = () => {
-      setIsTouchDevice(!mediaQuery.matches);
-    };
-    updatePointerType();
+    const pointerQuery = window.matchMedia("(pointer: fine)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (!mediaQuery.matches) {
-      mediaQuery.addEventListener("change", updatePointerType);
-      return () => mediaQuery.removeEventListener("change", updatePointerType);
+    const evaluateEnabled = () => {
+      const disabled = !pointerQuery.matches || motionQuery.matches;
+      setIsDisabled(disabled);
+      return !disabled;
+    };
+
+    if (!evaluateEnabled()) {
+      const onChange = () => evaluateEnabled();
+      pointerQuery.addEventListener("change", onChange);
+      motionQuery.addEventListener("change", onChange);
+      return () => {
+        pointerQuery.removeEventListener("change", onChange);
+        motionQuery.removeEventListener("change", onChange);
+      };
     }
 
     let mouseX = -100;
@@ -25,7 +32,37 @@ export default function PointerDot() {
     let currentX = -100;
     let currentY = -100;
     let hasMoved = false;
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
+
+    const animate = () => {
+      const dx = mouseX - currentX;
+      const dy = mouseY - currentY;
+
+      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+        currentX = mouseX;
+        currentY = mouseY;
+        if (dotRef.current) {
+          dotRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+        }
+        animationFrameId = null;
+        return;
+      }
+
+      currentX += dx * 0.22;
+      currentY += dy * 0.22;
+
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+      }
+
+      animationFrameId = requestAnimationFrame(animate);
+    };
+
+    const startLoop = () => {
+      if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
 
     const onMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
@@ -36,6 +73,7 @@ export default function PointerDot() {
         hasMoved = true;
       }
       setIsVisible(true);
+      startLoop();
     };
 
     const onMouseEnter = () => {
@@ -67,42 +105,35 @@ export default function PointerDot() {
       }
     };
 
+    const onMediaChange = () => {
+      evaluateEnabled();
+    };
+
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("mouseenter", onMouseEnter);
     document.addEventListener("mouseleave", onMouseLeave);
     window.addEventListener("mousedown", onMouseDown);
     window.addEventListener("mouseup", onMouseUp);
     window.addEventListener("mouseover", onMouseOver);
-    mediaQuery.addEventListener("change", updatePointerType);
-
-    // Smooth RAF loop with gentle lerp for fluid, slight lagging animation
-    const animate = () => {
-      // Lerp factor (0.22 provides a responsive yet delightfully smooth trail)
-      currentX += (mouseX - currentX) * 0.22;
-      currentY += (mouseY - currentY) * 0.22;
-
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
-      }
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animationFrameId = requestAnimationFrame(animate);
+    pointerQuery.addEventListener("change", onMediaChange);
+    motionQuery.addEventListener("change", onMediaChange);
 
     return () => {
-      mediaQuery.removeEventListener("change", updatePointerType);
+      pointerQuery.removeEventListener("change", onMediaChange);
+      motionQuery.removeEventListener("change", onMediaChange);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseenter", onMouseEnter);
       document.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mouseup", onMouseUp);
       window.removeEventListener("mouseover", onMouseOver);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
     };
-  }, []);
+  }, [isDisabled]);
 
-  if (isTouchDevice) return null;
+  if (isDisabled) return null;
 
   return (
     <div

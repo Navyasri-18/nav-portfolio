@@ -38,306 +38,58 @@ import {
 } from "react-icons/tb";
 import Reveal from "./Reveal";
 import SectionTag from "./SectionTag";
+import {
+  coreStack,
+  skillCategories,
+  skillItems,
+  type SkillCategoryId,
+  type SkillItemData,
+} from "../data/portfolio";
 
-export interface SkillItem {
-  name: string;
-  category: "languages" | "frontend" | "backend" | "ai-tools";
-  categoryTitle: string;
-  icon: IconType;
-  brandColor: string;
-  badge: "Core" | "Primary" | "Enterprise" | "Production" | "Featured";
-  context: string;
-  projectHighlight?: string;
-}
+const SKILL_ICON_MAP: Record<string, IconType> = {
+  javascript: SiJavascript,
+  typescript: SiTypescript,
+  java: FaJava,
+  python: SiPython,
+  c: SiC,
+  react: SiReact,
+  html5: SiHtml5,
+  css3: SiCss,
+  tailwind: SiTailwindcss,
+  zustand: TbLayersLinked,
+  framer: SiFramer,
+  nodejs: SiNodedotjs,
+  express: SiExpress,
+  rest: TbApi,
+  jwt: SiJsonwebtokens,
+  mongodb: SiMongodb,
+  mongoose: SiMongoose,
+  gemini: SiGooglegemini,
+  openai: TbBrandOpenai,
+  stream: TbBroadcast,
+  piston: TbTerminal2,
+  git: SiGit,
+  selenium: SiSelenium,
+  vercel: SiVercel,
+  render: SiRender,
+};
 
-const ALL_SKILLS: SkillItem[] = [
-  // Languages
-  {
-    name: "JavaScript (ES6+)",
-    category: "languages",
-    categoryTitle: "Languages",
-    icon: SiJavascript,
-    brandColor: "#F7DF1E",
-    badge: "Core",
-    context: "Core language powering modern full-stack web applications, asynchronous flows, and dynamic runtimes.",
-    projectHighlight: "Every full-stack project",
-  },
-  {
-    name: "TypeScript",
-    category: "languages",
-    categoryTitle: "Languages",
-    icon: SiTypescript,
-    brandColor: "#3178C6",
-    badge: "Primary",
-    context: "Strict type contracts, interfaces, and refactor-safe architectures across client and server.",
-    projectHighlight: "DevConnect & LearnAI",
-  },
-  {
-    name: "Java",
-    category: "languages",
-    categoryTitle: "Languages",
-    icon: FaJava,
-    brandColor: "#E76F00",
-    badge: "Enterprise",
-    context: "Used to develop and execute automated QA regression test suites for enterprise revenue platforms.",
-    projectHighlight: "QA at RealPage",
-  },
-  {
-    name: "Python",
-    category: "languages",
-    categoryTitle: "Languages",
-    icon: SiPython,
-    brandColor: "#387EB8",
-    badge: "Core",
-    context: "Data manipulation, backend automation scripts, and algorithmic data structure problem-solving.",
-    projectHighlight: "Data Science degree & utilities",
-  },
-  {
-    name: "C",
-    category: "languages",
-    categoryTitle: "Languages",
-    icon: SiC,
-    brandColor: "#00599C",
-    badge: "Core",
-    context: "Fundamental systems programming, pointer logic, and memory allocation foundations.",
-    projectHighlight: "Core computing foundations",
-  },
-
-  // Frontend
-  {
-    name: "React.js",
-    category: "frontend",
-    categoryTitle: "Frontend",
-    icon: SiReact,
-    brandColor: "#00D8FF",
-    badge: "Primary",
-    context: "Component-driven architecture, custom hooks, and high-performance reactive interfaces.",
-    projectHighlight: "DevConnect, LearnAI & Qmics",
-  },
-  {
-    name: "HTML5",
-    category: "frontend",
-    categoryTitle: "Frontend",
-    icon: SiHtml5,
-    brandColor: "#E34F26",
-    badge: "Core",
-    context: "Semantic page structure adhering to WCAG standards with 97+ Lighthouse accessibility scores.",
-    projectHighlight: "High accessibility builds",
-  },
-  {
-    name: "CSS3",
-    category: "frontend",
-    categoryTitle: "Frontend",
-    icon: SiCss,
-    brandColor: "#1572B6",
-    badge: "Core",
-    context: "Modern CSS layouts with flexbox, grid, variable tokens, and cross-browser responsiveness.",
-    projectHighlight: "Custom design systems",
-  },
-  {
-    name: "Tailwind CSS",
-    category: "frontend",
-    categoryTitle: "Frontend",
-    icon: SiTailwindcss,
-    brandColor: "#06B6D4",
-    badge: "Primary",
-    context: "Utility-first rapid UI development, design system tokens, and seamless dark/light theming.",
-    projectHighlight: "All modern client interfaces",
-  },
-  {
-    name: "Zustand",
-    category: "frontend",
-    categoryTitle: "Frontend",
-    icon: TbLayersLinked,
-    brandColor: "#E11D48",
-    badge: "Primary",
-    context: "Lightweight, boilerplate-free global client state management with reactive persistence.",
-    projectHighlight: "LearnAI roadmap state",
-  },
-  {
-    name: "Framer Motion",
-    category: "frontend",
-    categoryTitle: "Frontend",
-    icon: SiFramer,
-    brandColor: "#0055FF",
-    badge: "Primary",
-    context: "Orchestrated spring physics, page transitions, and interactive micro-animations.",
-    projectHighlight: "LearnAI & Portfolio",
-  },
-
-  // Backend & Data
-  {
-    name: "Node.js",
-    category: "backend",
-    categoryTitle: "Backend & Data",
-    icon: SiNodedotjs,
-    brandColor: "#5FA04E",
-    badge: "Primary",
-    context: "Asynchronous runtime for scalable event-driven REST APIs and cloud backend services.",
-    projectHighlight: "DevConnect & Clean Code API",
-  },
-  {
-    name: "Express.js",
-    category: "backend",
-    categoryTitle: "Backend & Data",
-    icon: SiExpress,
-    brandColor: "#828282",
-    badge: "Primary",
-    context: "Fast HTTP web server framework with clean route controllers, validation, and error middlewares.",
-    projectHighlight: "Production API services",
-  },
-  {
-    name: "REST APIs",
-    category: "backend",
-    categoryTitle: "Backend & Data",
-    icon: TbApi,
-    brandColor: "#10B981",
-    badge: "Core",
-    context: "Predictable resource routing, idempotent verbs, structured error schemas, and pagination.",
-    projectHighlight: "End-to-end client-server comms",
-  },
-  {
-    name: "JWT Auth",
-    category: "backend",
-    categoryTitle: "Backend & Data",
-    icon: SiJsonwebtokens,
-    brandColor: "#D63AFF",
-    badge: "Production",
-    context: "Stateless security with JSON Web Tokens, HTTP-only cookies, and role-based access control.",
-    projectHighlight: "DevConnect session management",
-  },
-  {
-    name: "MongoDB",
-    category: "backend",
-    categoryTitle: "Backend & Data",
-    icon: SiMongodb,
-    brandColor: "#47A248",
-    badge: "Primary",
-    context: "Document-oriented database with flexible schemas, index optimization, and aggregation queries.",
-    projectHighlight: "DevConnect persistent storage",
-  },
-  {
-    name: "Mongoose",
-    category: "backend",
-    categoryTitle: "Backend & Data",
-    icon: SiMongoose,
-    brandColor: "#880000",
-    badge: "Primary",
-    context: "Strict schema typing, virtuals, population, and lifecycle middleware hooks for MongoDB.",
-    projectHighlight: "Data modeling in MERN stack",
-  },
-
-  // AI & Tooling
-  {
-    name: "Google Gemini API",
-    category: "ai-tools",
-    categoryTitle: "AI, APIs & Tooling",
-    icon: SiGooglegemini,
-    brandColor: "#4E75F6",
-    badge: "Featured",
-    context: "Integrated Gemini 2.5 Pro to power automated code inspection, instant error detection, and syntax fixes.",
-    projectHighlight: "Clean Code AI Reviewer",
-  },
-  {
-    name: "OpenAI API",
-    category: "ai-tools",
-    categoryTitle: "AI, APIs & Tooling",
-    icon: TbBrandOpenai,
-    brandColor: "#10A37F",
-    badge: "Featured",
-    context: "Integrated GPT models to parse uploaded resumes, extract skill gaps, and generate 4-week tailored roadmaps.",
-    projectHighlight: "LearnAI (Zignasa Hackathon)",
-  },
-  {
-    name: "Stream API",
-    category: "ai-tools",
-    categoryTitle: "AI, APIs & Tooling",
-    icon: TbBroadcast,
-    brandColor: "#005FFF",
-    badge: "Production",
-    context: "Real-time audio, video, and persistent chat infrastructure connecting multiple interview participants.",
-    projectHighlight: "DevConnect live interview room",
-  },
-  {
-    name: "Piston API",
-    category: "ai-tools",
-    categoryTitle: "AI, APIs & Tooling",
-    icon: TbTerminal2,
-    brandColor: "#38BDF8",
-    badge: "Production",
-    context: "Multi-language remote code execution engine running untrusted candidate code in sandboxed containers.",
-    projectHighlight: "DevConnect code runner",
-  },
-  {
-    name: "Git",
-    category: "ai-tools",
-    categoryTitle: "AI, APIs & Tooling",
-    icon: SiGit,
-    brandColor: "#F05032",
-    badge: "Core",
-    context: "Feature branching, semantic pull requests, rebasing, and GitHub-driven agile collaboration.",
-    projectHighlight: "Collaborative team workflows",
-  },
-  {
-    name: "Selenium",
-    category: "ai-tools",
-    categoryTitle: "AI, APIs & Tooling",
-    icon: SiSelenium,
-    brandColor: "#43B02A",
-    badge: "Enterprise",
-    context: "Automated regression and functional testing for AIRM & YieldStar enterprise platforms using Java + TestNG.",
-    projectHighlight: "RealPage engineering internship",
-  },
-  {
-    name: "Vercel",
-    category: "ai-tools",
-    categoryTitle: "AI, APIs & Tooling",
-    icon: SiVercel,
-    brandColor: "#9333EA",
-    badge: "Production",
-    context: "Automated continuous delivery, preview deployments, and global edge CDN hosting for SPAs.",
-    projectHighlight: "LearnAI & Clean Code frontends",
-  },
-  {
-    name: "Render",
-    category: "ai-tools",
-    categoryTitle: "AI, APIs & Tooling",
-    icon: SiRender,
-    brandColor: "#46E3B7",
-    badge: "Production",
-    context: "Dockerized web service deployment with zero-downtime rolling deploys and managed health checks.",
-    projectHighlight: "Clean Code REST backend",
-  },
-];
-
-const CATEGORIES = [
-  { id: "all", label: "ALL TOOLS", count: ALL_SKILLS.length, icon: TbSparkles },
-  { id: "languages", label: "LANGUAGES", count: 5, icon: TbCode },
-  { id: "frontend", label: "FRONTEND", count: 6, icon: TbCpu },
-  { id: "backend", label: "BACKEND & DATA", count: 6, icon: TbServer },
-  { id: "ai-tools", label: "AI, APIS & TOOLING", count: 8, icon: TbSparkles },
-] as const;
-
-type CategoryId = (typeof CATEGORIES)[number]["id"];
-
-const CORE_STACK = [
-  { name: "React 19", icon: SiReact, color: "#00D8FF" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-  { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
-  { name: "Express.js", icon: SiExpress, color: "#828282" },
-  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
-  { name: "Google Gemini", icon: SiGooglegemini, color: "#4E75F6" },
-  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-];
+const CATEGORY_ICON_MAP: Record<"all" | SkillCategoryId, IconType> = {
+  all: TbSparkles,
+  languages: TbCode,
+  frontend: TbCpu,
+  backend: TbServer,
+  "ai-tools": TbSparkles,
+};
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState<CategoryId>("all");
+  const [activeCategory, setActiveCategory] = useState<"all" | SkillCategoryId>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedSkill, setSelectedSkill] = useState<SkillItem>(ALL_SKILLS[1]); // Default to TypeScript
+  const [selectedSkill, setSelectedSkill] = useState<SkillItemData>(skillItems[1]); // Default to TypeScript
 
   // Filter skills based on active category & search
   const filteredSkills = useMemo(() => {
-    return ALL_SKILLS.filter((skill) => {
+    return skillItems.filter((skill) => {
       const matchesCategory =
         activeCategory === "all" || skill.category === activeCategory;
       const matchesSearch =
@@ -350,48 +102,23 @@ export default function Skills() {
 
   // Group filtered skills by category for bento rendering
   const bentoGroups = useMemo(() => {
-    const groups: {
-      id: "languages" | "frontend" | "backend" | "ai-tools";
-      title: string;
-      icon: IconType;
-      subtitle: string;
-      skills: SkillItem[];
-    }[] = [
-      {
-        id: "languages",
-        title: "LANGUAGES",
-        icon: TbCode,
-        subtitle: "Multi-paradigm & type-safe development",
-        skills: filteredSkills.filter((s) => s.category === "languages"),
-      },
-      {
-        id: "frontend",
-        title: "FRONTEND",
-        icon: TbCpu,
-        subtitle: "Accessible, reactive & animated interfaces",
-        skills: filteredSkills.filter((s) => s.category === "frontend"),
-      },
-      {
-        id: "backend",
-        title: "BACKEND & DATA",
-        icon: TbServer,
-        subtitle: "Scalable APIs & document data modeling",
-        skills: filteredSkills.filter((s) => s.category === "backend"),
-      },
-      {
-        id: "ai-tools",
-        title: "AI, APIS & TOOLING",
-        icon: TbSparkles,
-        subtitle: "LLM reasoning, real-time sync & CI/CD",
-        skills: filteredSkills.filter((s) => s.category === "ai-tools"),
-      },
-    ];
+    const groups = skillCategories
+      .filter((c): c is typeof c & { id: SkillCategoryId } => c.id !== "all")
+      .map((c) => ({
+        id: c.id,
+        title: c.label,
+        icon: CATEGORY_ICON_MAP[c.id],
+        subtitle: c.subtitle || "",
+        skills: filteredSkills.filter((s) => s.category === c.id),
+      }));
 
     if (activeCategory === "all") {
       return groups.filter((g) => g.skills.length > 0);
     }
     return groups.filter((g) => g.id === activeCategory && g.skills.length > 0);
   }, [filteredSkills, activeCategory]);
+
+  const SelectedSkillIcon = SKILL_ICON_MAP[selectedSkill.iconKey] || TbCode;
 
   return (
     <section id="skills" className="py-24 px-6 border-t border-[var(--color-border)] relative">
@@ -420,8 +147,9 @@ export default function Skills() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Filter 25 tools..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/70 focus:outline-none focus:border-[var(--color-accent)] transition-colors shadow-2xs font-mono"
+                  placeholder={`Filter ${skillItems.length} tools...`}
+                  aria-label="Filter skills and tools"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/70 focus:border-[var(--color-accent)] transition-colors shadow-2xs font-mono"
                 />
                 {searchQuery && (
                   <button
@@ -452,8 +180,8 @@ export default function Skills() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {CORE_STACK.map((item) => {
-                  const Icon = item.icon;
+                {coreStack.map((item) => {
+                  const Icon = SKILL_ICON_MAP[item.iconKey] || TbCode;
                   return (
                     <div
                       key={item.name}
@@ -472,9 +200,14 @@ export default function Skills() {
         {/* Filter Tabs */}
         <Reveal delay={0.2}>
           <div className="flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-4">
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
+            {skillCategories.map((cat) => {
+              const Icon = CATEGORY_ICON_MAP[cat.id];
               const isActive = activeCategory === cat.id;
+              const count =
+                cat.id === "all"
+                  ? skillItems.length
+                  : skillItems.filter((s) => s.category === cat.id).length;
+
               return (
                 <button
                   key={cat.id}
@@ -494,7 +227,7 @@ export default function Skills() {
                         : "bg-[var(--color-surface-2)] text-[var(--color-muted)]"
                     }`}
                   >
-                    {cat.count}
+                    {count}
                   </span>
                 </button>
               );
@@ -542,7 +275,7 @@ export default function Skills() {
                 {/* Skill Pills */}
                 <div className="flex flex-wrap gap-2.5">
                   {group.skills.map((skill) => {
-                    const SkillIcon = skill.icon;
+                    const SkillIcon = SKILL_ICON_MAP[skill.iconKey] || TbCode;
                     const isSelected = selectedSkill.name === skill.name;
 
                     return (
@@ -605,7 +338,7 @@ export default function Skills() {
                     className="w-14 h-14 rounded-2xl bg-[var(--color-surface-2)] border border-[var(--color-border)] flex items-center justify-center shrink-0 shadow-inner"
                     style={{ color: selectedSkill.brandColor }}
                   >
-                    <selectedSkill.icon className="text-3xl transition-transform duration-300 transform hover:scale-110" />
+                    <SelectedSkillIcon className="text-3xl transition-transform duration-300 transform hover:scale-110" />
                   </div>
 
                   <div>

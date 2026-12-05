@@ -102,14 +102,19 @@ export default function Hero() {
                 <div className="relative w-full bg-[var(--color-surface)] p-3 rounded-2xl border border-[var(--color-border)] shadow-xl">
                   {/* Photo container */}
                   <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[var(--color-surface-2)]">
-                    <img
-                      src="/profile.jpg"
-                      alt="Navyasri Kamble"
-                      className="w-full h-full object-cover"
-                      loading="eager"
-                    />
-
-
+                    <picture>
+                      <source srcSet="/profile.webp" type="image/webp" />
+                      <img
+                        src="/profile.jpg"
+                        alt="Navyasri Kamble"
+                        width={900}
+                        height={1105}
+                        className="w-full h-full object-cover"
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                      />
+                    </picture>
                   </div>
                 </div>
               </motion.div>

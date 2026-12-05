@@ -1,72 +1,59 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowUpRight, FiGithub, FiX } from "react-icons/fi";
 import Reveal from "./Reveal";
 import SectionTag from "./SectionTag";
-
-interface ProjectData {
-  index: string;
-  category: string;
-  title: string;
-  description: string;
-  codeSnippet: string;
-  codeComment: string;
-  tags: string[];
-  live?: string;
-  github?: string;
-  demonstrates: string;
-  deploymentStatus: string;
-}
-
-const PROJECT_LIST: ProjectData[] = [
-  {
-    index: "01",
-    category: "REAL-TIME INTERVIEW PLATFORM",
-    title: "DevConnect",
-    description:
-      "A production-deployed workspace that brings live video, collaborative code editing, chat, and multi-language execution into one focused interview flow.",
-    codeSnippet: 'const project = "DevConnect";',
-    codeComment: "// 97 Lighthouse accessibility score",
-    tags: ["MERN", "Stream API", "Piston API", "JWT"],
-    live: "https://devconnect-ee23c.sevalla.app/",
-    github: "https://github.com/Navyasri-18/DevConnect",
-    demonstrates:
-      "Real-time state synchronization, multi-tenant collaboration, accessible interface engineering, and robust microservices integration.",
-    deploymentStatus: "Deployed on Sevalla + Cloud Infrastructure",
-  },
-  {
-    index: "02",
-    category: "PERSONALISED LEARNING SYSTEM",
-    title: "LearnAI",
-    description:
-      "An AI EdTech experience that turns a resume into skill-gap insights, a 4-week learning roadmap, and a resume-aware chatbot.",
-    codeSnippet: 'const project = "LearnAI";',
-    codeComment: "// Zignasa2k25 hackathon project",
-    tags: ["React", "OpenAI API", "Zustand", "Framer Motion"],
-    live: "https://learn-ai-hackathon.vercel.app",
-    github: "https://github.com/Navyasri-18/Zignasa-Hackathon-25",
-    demonstrates:
-      "AI prompt engineering, dynamic weekly roadmap UI generation, state management with Zustand, and resume parsing algorithms.",
-    deploymentStatus: "Deployed on Vercel",
-  },
-  {
-    index: "03",
-    category: "AI CODE REVIEWER",
-    title: "Clean Code",
-    description:
-      "A focused code review platform that returns structured feedback on errors, fixes, and corrected output across 7 languages.",
-    codeSnippet: 'const project = "Clean Code";',
-    codeComment: "// Deployed on Vercel + Render",
-    tags: ["React", "Node.js", "Gemini 2.5 Pro", "CodeMirror 6"],
-    live: "https://clean-code-ai.vercel.app",
-    github: "https://github.com/Navyasri-18/clean-code",
-    demonstrates:
-      "Product thinking, practical architecture, and a focus on making a technically complex workflow feel straightforward.",
-    deploymentStatus: "Deployed on Vercel + Render",
-  },
-];
+import { projects, type ProjectItem } from "../data/portfolio";
 
 export default function Projects() {
-  const [activeModalProject, setActiveModalProject] = useState<ProjectData | null>(null);
+  const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const openModal = (proj: ProjectItem, trigger: HTMLButtonElement) => {
+    lastTriggerRef.current = trigger;
+    setActiveModalProject(proj);
+  };
+
+  const closeModal = () => {
+    setActiveModalProject(null);
+    requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  };
+
+  useEffect(() => {
+    if (!activeModalProject) return;
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (e.key === "Tab" && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeModalProject]);
 
   return (
     <section id="projects" className="py-24 px-6 border-t border-[var(--color-border)]">
@@ -85,11 +72,15 @@ export default function Projects() {
         </Reveal>
 
         <div className="space-y-12">
-          {PROJECT_LIST.map((proj, idx) => {
+          {projects.map((proj, idx) => {
             const isEven = idx % 2 === 1;
 
             const MockupBox = (
-              <div className="relative border border-[var(--color-border)] bg-[var(--color-surface)]/60 rounded-xl p-6 sm:p-8 flex flex-col justify-between min-h-[300px]">
+              <div
+                className={`relative border border-[var(--color-border)] bg-[var(--color-surface)]/60 rounded-xl p-6 sm:p-8 flex flex-col justify-between min-h-[300px] ${
+                  isEven ? "lg:order-2" : "lg:order-1"
+                }`}
+              >
                 <div className="flex items-center justify-between text-xs font-mono text-[var(--color-muted)] mb-8">
                   <span>{proj.index}</span>
                   <span className="uppercase tracking-widest">{proj.category}</span>
@@ -126,7 +117,11 @@ export default function Projects() {
             );
 
             const ContentBox = (
-              <div className="flex flex-col justify-center space-y-6">
+              <div
+                className={`flex flex-col justify-center space-y-6 ${
+                  isEven ? "lg:order-1" : "lg:order-2"
+                }`}
+              >
                 <span className="font-mono text-xs tracking-widest uppercase text-[var(--color-accent)]">
                   {proj.category}
                 </span>
@@ -152,7 +147,7 @@ export default function Projects() {
 
                 <div className="flex flex-wrap items-center gap-6 pt-4 text-sm font-medium">
                   <button
-                    onClick={() => setActiveModalProject(proj)}
+                    onClick={(e) => openModal(proj, e.currentTarget)}
                     className="inline-flex items-center gap-1.5 text-[var(--color-text)] hover:text-[var(--color-accent)] transition font-mono text-xs tracking-wider uppercase cursor-pointer"
                   >
                     View case study <FiArrowUpRight />
@@ -186,17 +181,8 @@ export default function Projects() {
             return (
               <Reveal key={proj.title} delay={0.1}>
                 <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/30">
-                  {isEven ? (
-                    <>
-                      {ContentBox}
-                      {MockupBox}
-                    </>
-                  ) : (
-                    <>
-                      {MockupBox}
-                      {ContentBox}
-                    </>
-                  )}
+                  {MockupBox}
+                  {ContentBox}
                 </div>
               </Reveal>
             );
@@ -205,71 +191,111 @@ export default function Projects() {
       </div>
 
       {/* Case Study Modal */}
-      {activeModalProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200"
-          onClick={() => setActiveModalProject(null)}
-        >
-          <div
-            className="relative w-full max-w-2xl rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 sm:p-10 shadow-2xl space-y-6"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {activeModalProject && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            onClick={closeModal}
           >
-            <button
-              onClick={() => setActiveModalProject(null)}
-              aria-label="Close modal"
-              className="absolute top-6 right-6 p-2 rounded-lg border border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-accent)] transition cursor-pointer"
+            <motion.div
+              ref={modalRef}
+              initial={{ opacity: 0, scale: 0.98, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.98, y: 8 }}
+              transition={{ duration: 0.18 }}
+              className="relative w-full max-w-2xl rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 sm:p-10 shadow-2xl space-y-6"
+              onClick={(e) => e.stopPropagation()}
             >
-              <FiX size={18} />
-            </button>
+              <button
+                ref={closeBtnRef}
+                onClick={closeModal}
+                aria-label={`Close ${activeModalProject.title} case study modal`}
+                className="absolute top-6 right-6 p-2 rounded-lg border border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-accent)] transition cursor-pointer"
+              >
+                <FiX size={18} aria-hidden="true" />
+              </button>
 
-            <div>
-              <span className="font-mono text-xs tracking-widest uppercase text-[var(--color-muted)]">
-                {activeModalProject.category} · {activeModalProject.index}
-              </span>
-              <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--color-text)] mt-2">
-                {activeModalProject.title}
-              </h3>
-              <p className="text-sm sm:text-base text-[var(--color-muted)] mt-3 leading-relaxed">
-                {activeModalProject.description}
-              </p>
-            </div>
-
-            <div className="border-t border-[var(--color-border)] pt-6 grid sm:grid-cols-2 gap-6">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] block mb-2">
-                  WHAT IT DEMONSTRATES
+                <span className="font-mono text-xs tracking-widest uppercase text-[var(--color-muted)]">
+                  {activeModalProject.category} · {activeModalProject.index}
                 </span>
-                <p className="text-sm text-[var(--color-muted)] leading-relaxed">
-                  {activeModalProject.demonstrates}
+                <h3
+                  id="project-modal-title"
+                  className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--color-text)] mt-2"
+                >
+                  {activeModalProject.title}
+                </h3>
+                <p className="text-sm sm:text-base text-[var(--color-muted)] mt-3 leading-relaxed">
+                  {activeModalProject.description}
                 </p>
               </div>
 
-              <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] block mb-2">
-                  TECHNOLOGY STACK
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {activeModalProject.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-xs px-2.5 py-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+              <div className="border-t border-[var(--color-border)] pt-6 grid sm:grid-cols-2 gap-6">
+                <div>
+                  <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] block mb-2">
+                    WHAT IT DEMONSTRATES
+                  </span>
+                  <p className="text-sm text-[var(--color-muted)] leading-relaxed">
+                    {activeModalProject.demonstrates}
+                  </p>
+                </div>
+
+                <div>
+                  <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] block mb-2">
+                    TECHNOLOGY STACK
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {activeModalProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-xs px-2.5 py-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/60 px-4 py-3 flex items-center gap-2 font-mono text-xs text-[var(--color-muted)]">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{activeModalProject.deploymentStatus}</span>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[var(--color-muted)]">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>{activeModalProject.deploymentStatus}</span>
+                </div>
+                <div className="flex items-center gap-4">
+                  {activeModalProject.github && (
+                    <a
+                      href={activeModalProject.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[var(--color-text)] hover:text-[var(--color-accent)] transition uppercase"
+                    >
+                      <FiGithub size={14} aria-hidden="true" /> GITHUB
+                    </a>
+                  )}
+                  {activeModalProject.live && (
+                    <a
+                      href={activeModalProject.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[var(--color-text)] hover:text-[var(--color-accent)] transition uppercase"
+                    >
+                      <FiArrowUpRight size={14} aria-hidden="true" /> LIVE
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

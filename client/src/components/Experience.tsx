@@ -1,34 +1,8 @@
 import Reveal from "./Reveal";
 import SectionTag from "./SectionTag";
+import { experience } from "../data/portfolio";
 
 export default function Experience() {
-  const experiences = [
-    {
-      index: "01",
-      period: "JUN 2026 — PRESENT",
-      role: "Software Engineer Intern",
-      company: "RealPage, Inc.",
-      location: "Hyderabad",
-      points: [
-        "Write and execute Selenium test scripts with Java and TestNG for AIRM and YieldStar, enterprise AI-powered revenue management products.",
-        "Validate critical workflows across production-grade platforms through automated regression testing and release-readiness checks.",
-        "Support quality assurance for software serving the global real estate industry.",
-      ],
-    },
-    {
-      index: "02",
-      period: "MAR 2026 — JUN 2026",
-      role: "Full Stack Developer Intern",
-      company: "Qmics Solutions Pvt. Ltd.",
-      location: "Hyderabad",
-      points: [
-        "Built production-ready features in React 18, TypeScript, and Vite for a Compliance Management System and SeedSphere.",
-        "Collaborated with a 3-member cross-company team using agile workflows.",
-        "Helped replace fragmented spreadsheet tracking with a unified, auditable data flow across 6 user roles.",
-      ],
-    },
-  ];
-
   return (
     <section id="experience" className="py-24 px-6 border-t border-[var(--color-border)]">
       <div className="max-w-6xl mx-auto">
@@ -46,7 +20,7 @@ export default function Experience() {
         </Reveal>
 
         <div className="relative border-l border-[var(--color-border)] ml-3 sm:ml-4 pl-8 sm:pl-12 space-y-16">
-          {experiences.map((exp, i) => (
+          {experience.map((exp, i) => (
             <Reveal key={exp.company} delay={i * 0.15} className="relative">
               {/* Timeline target node */}
               <div className="absolute -left-[41px] sm:-left-[57px] top-1 flex items-center justify-center">
@@ -62,7 +36,7 @@ export default function Experience() {
                     {exp.period}
                   </span>
                   <span className="font-mono text-xs text-[var(--color-muted)]">
-                    {exp.index}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
 

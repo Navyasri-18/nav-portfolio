@@ -100,43 +100,61 @@ export default function Contact() {
               className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/40 p-8 sm:p-10 space-y-8"
             >
               <div>
-                <label className="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)] block mb-3">
+                <label
+                  htmlFor="contact-name"
+                  className="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)] block mb-3"
+                >
                   NAME
                 </label>
                 <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your name"
-                  className="w-full bg-transparent border-b border-[var(--color-border)] pb-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/50 focus:border-[var(--color-accent)] outline-none transition"
+                  className="w-full bg-transparent border-b border-[var(--color-border)] pb-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/75 focus:border-[var(--color-accent)] transition"
                 />
               </div>
 
               <div>
-                <label className="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)] block mb-3">
+                <label
+                  htmlFor="contact-email"
+                  className="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)] block mb-3"
+                >
                   EMAIL
                 </label>
                 <input
-                  required
+                  id="contact-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  required
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@company.com"
-                  className="w-full bg-transparent border-b border-[var(--color-border)] pb-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/50 focus:border-[var(--color-accent)] outline-none transition"
+                  className="w-full bg-transparent border-b border-[var(--color-border)] pb-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/75 focus:border-[var(--color-accent)] transition"
                 />
               </div>
 
               <div>
-                <label className="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)] block mb-3">
+                <label
+                  htmlFor="contact-message"
+                  className="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)] block mb-3"
+                >
                   MESSAGE
                 </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   required
                   rows={4}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="What are you building?"
-                  className="w-full bg-transparent border-b border-[var(--color-border)] pb-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/50 focus:border-[var(--color-accent)] outline-none transition resize-none"
+                  className="w-full bg-transparent border-b border-[var(--color-border)] pb-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/75 focus:border-[var(--color-accent)] transition resize-none"
                 />
               </div>
 
@@ -146,19 +164,21 @@ export default function Contact() {
                 className="w-full py-4 rounded-xl bg-[var(--color-accent)] text-white font-medium text-sm hover:opacity-95 transition flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[var(--color-accent)]/20 disabled:opacity-60"
               >
                 <span>{status === "loading" ? "Sending..." : "Send message"}</span>
-                <FiSend size={15} />
+                <FiSend size={15} aria-hidden="true" />
               </button>
 
-              {status === "success" && (
-                <p className="font-mono text-xs text-emerald-400 text-center">
-                  ✓ Message sent — thank you for reaching out!
-                </p>
-              )}
-              {status === "error" && (
-                <p className="font-mono text-xs text-red-400 text-center">
-                  ✕ {error || "Failed to send message. Please email directly."}
-                </p>
-              )}
+              <div aria-live="polite">
+                {status === "success" && (
+                  <p className="font-mono text-xs text-emerald-400 text-center">
+                    ✓ Message sent — thank you for reaching out!
+                  </p>
+                )}
+                {status === "error" && (
+                  <p role="alert" className="font-mono text-xs text-red-400 text-center">
+                    ✕ {error || "Failed to send message. Please email directly."}
+                  </p>
+                )}
+              </div>
             </form>
           </Reveal>
         </div>

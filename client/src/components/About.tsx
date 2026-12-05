@@ -1,14 +1,8 @@
 import Reveal from "./Reveal";
 import SectionTag from "./SectionTag";
+import { aboutSpecs } from "../data/portfolio";
 
 export default function About() {
-  const specs = [
-    { label: "FOCUS", value: "Full-stack · AI products" },
-    { label: "EDUCATION", value: "B.Tech · Data Science" },
-    { label: "BASED IN", value: "Hyderabad, India" },
-    { label: "WORKING WITH", value: "React · TypeScript · Node" },
-  ];
-
   return (
     <section id="about" className="py-24 px-6 border-t border-[var(--color-border)]">
       <div className="max-w-6xl mx-auto">
@@ -38,7 +32,7 @@ export default function About() {
 
           <div className="lg:col-span-5">
             <Reveal delay={0.2} className="border-t border-[var(--color-border)]">
-              {specs.map((spec) => (
+              {aboutSpecs.map((spec) => (
                 <div
                   key={spec.label}
                   className="flex items-center justify-between py-4 border-b border-[var(--color-border)] text-sm"

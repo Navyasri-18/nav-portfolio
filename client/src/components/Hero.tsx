@@ -51,8 +51,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-lg text-[var(--color-muted)] leading-relaxed max-w-xl mb-8"
             >
-              I build production-minded web applications with the MERN and TypeScript ecosystem,
-              pairing thoughtful interfaces with reliable backend systems and practical AI integrations.
+              {profile.summary}
             </motion.p>
 
             {/* Action Buttons */}

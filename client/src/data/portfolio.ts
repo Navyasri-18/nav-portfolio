@@ -80,9 +80,9 @@ export interface EducationItem {
 export const profile = {
   name: "Navyasri Kamble",
   location: "Hyderabad, India",
-  tagline: "Full-stack developer building AI-powered products with the MERN + TypeScript stack.",
+  tagline: "Full-stack developer and B.Tech Data Science student building web applications and exploring practical AI integrations.",
   summary:
-    "Full-stack developer specializing in the MERN and TypeScript ecosystem, with hands-on experience building and shipping AI-powered web applications in production. Skilled in designing modular architectures, integrating LLM APIs (Gemini, OpenAI), and deploying end-to-end with Git-based continuous deployment on Vercel and Render — with a focus on reliable, user-focused products.",
+    "Full-stack developer and B.Tech Data Science student building web applications and exploring practical AI integrations through hands-on projects and industry experience.",
   email: "navyak1585@gmail.com",
   phone: "+91 7013017226",
   linkedin: "https://www.linkedin.com/in/navyasrikamble/",
@@ -94,7 +94,7 @@ export const profile = {
 export const stats: StatItem[] = [
   { value: "02", label: "INTERNSHIPS" },
   { value: "03", label: "SELECTED BUILDS" },
-  { value: "97", label: "LIGHTHOUSE ACCESSIBILITY" },
+  { value: "150+", label: "TEST CASES AUTOMATED" },
   { value: "9.33", label: "CURRENT CGPA" },
 ];
 
@@ -130,9 +130,8 @@ export const experience: ExperienceItem[] = [
     location: "Hyderabad · Revenue Management / Asset Optimization",
     period: "JUN 2026 — PRESENT",
     points: [
-      "Worked on automated regression testing for the AIRM Settings New UI suite (1 suite) and Floor Plan Parameters — ListView (4 suites) and PageView (9 suites).",
-      "Worked with Java-based automation scripts and page classes across 150+ test cases to help maintain and stabilize the assigned suites.",
-      "Debugged and resolved issues involving element locators, test data, database values, and script stability.",
+      "Contributed to automated regression testing for AIRM Settings New UI (1 suite) and Floor Plan Parameters across ListView (4 suites) and PageView (9 suites), covering 14 regression suites and 150+ test cases.",
+      "Used Java, Selenium, and TestNG to debug automation failures, resolve locator and test-data issues, and improve script stability across regression suites.",
     ],
   },
   {
@@ -141,9 +140,8 @@ export const experience: ExperienceItem[] = [
     location: "Hyderabad",
     period: "MAR 2026 — JUN 2026",
     points: [
-      "Built production-ready features in React 18, TypeScript, and Vite for a Compliance Management System and SeedSphere.",
-      "Collaborated with a 3-member cross-company team using agile workflows.",
-      "Helped replace fragmented spreadsheet tracking with a unified, auditable data flow across 6 user roles.",
+      "Contributed to frontend development using React 18, TypeScript, and Vite for a Compliance Management System and SeedSphere.",
+      "Built and refined user-facing interface components and structured data-tracking workflows.",
     ],
   },
 ];
@@ -154,19 +152,19 @@ export const projects: ProjectItem[] = [
     category: "REAL-TIME INTERVIEW PLATFORM",
     title: "DevConnect",
     description:
-      "A production-deployed workspace that brings live video, collaborative code editing, chat, and multi-language execution into one focused interview flow.",
+      "A MERN-based workspace that brings live video, collaborative code editing, chat, and multi-language execution into one focused interview flow.",
     codeSnippet: 'const project = "DevConnect";',
-    codeComment: "// 97 Lighthouse accessibility score",
+    codeComment: "// MERN · Stream · Piston · JWT",
     points: [
-      "Production-deployed MERN platform for real-time remote interviews with live video, collaborative code editing, and multi-language execution via Piston API — hosted on Sevalla with JWT authentication.",
-      "Engineered real-time session management using Stream API, delivering a synchronized code editor + chat + video workspace in a single unified interview workflow.",
-      "Designed a responsive UI achieving a 97 Lighthouse Accessibility score, with a curated problem library and difficulty-based coding challenges.",
+      "MERN platform for real-time remote interviews with live video, collaborative code editing, and multi-language execution via Piston API — with JWT authentication.",
+      "Integrated real-time session management using Stream API, delivering a synchronized code editor, chat, and video workspace in one interview flow.",
+      "Designed a responsive UI with a curated problem library and difficulty-based coding challenges.",
     ],
     tags: ["MERN", "Stream API", "Piston API", "JWT"],
     live: "https://devconnect-ee23c.sevalla.app/",
     github: "https://github.com/Navyasri-18/DevConnect",
     demonstrates:
-      "Real-time state synchronization, multi-tenant collaboration, accessible interface engineering, and robust microservices integration.",
+      "Real-time collaboration, third-party API integration, JWT authentication, and accessible interface engineering.",
     deploymentStatus: "Deployed on Sevalla + Cloud Infrastructure",
   },
   {
@@ -174,19 +172,19 @@ export const projects: ProjectItem[] = [
     category: "PERSONALISED LEARNING SYSTEM",
     title: "LearnAI",
     description:
-      "An AI EdTech experience that turns a resume into skill-gap insights, a 4-week learning roadmap, and a resume-aware chatbot.",
+      "Contributed to the frontend development of an AI-powered learning platform, building the user interface and integrating the resume-based skill-gap and personalized roadmap experience.",
     codeSnippet: 'const project = "LearnAI";',
     codeComment: "// Zignasa2k25 hackathon project",
     points: [
-      "Built the complete frontend for an AI EdTech platform — resume parsing, skill gap detection, and 4-week personalized roadmap generation via OpenAI API.",
-      "Designed an animated, progress-trackable roadmap UI with adaptive weekly cards and a resume-aware AI chatbot.",
-      "Delivered as part of Zignasa2k25 Hackathon with a 3-member team — deployed on Vercel.",
+      "Built the frontend for an AI learning platform supporting resume-based skill-gap insights and 4-week personalized roadmap views.",
+      "Designed an animated, progress-trackable roadmap UI with weekly cards and a resume-aware AI chat interface.",
+      "Delivered as part of Zignasa2k25 Hackathon and deployed on Vercel.",
     ],
     tags: ["React", "OpenAI API", "Zustand", "Framer Motion"],
     live: "https://learn-ai-hackathon.vercel.app",
     github: "https://github.com/Navyasri-18/Zignasa-Hackathon-25",
     demonstrates:
-      "AI prompt engineering, dynamic weekly roadmap UI generation, state management with Zustand, and resume parsing algorithms.",
+      "Frontend UI architecture with React and Vite, interactive roadmap views, state management with Zustand, and Framer Motion transitions.",
     deploymentStatus: "Deployed on Vercel",
   },
   {
@@ -206,7 +204,7 @@ export const projects: ProjectItem[] = [
     live: "https://clean-code-ai.vercel.app",
     github: "https://github.com/Navyasri-18/clean-code",
     demonstrates:
-      "Product thinking, practical architecture, and a focus on making a technically complex workflow feel straightforward.",
+      "AI-assisted code review workflow with Gemini 2.5 Pro, CodeMirror 6 editor integration, and structured feedback presentation.",
     deploymentStatus: "Deployed on Vercel + Render",
   },
 ];

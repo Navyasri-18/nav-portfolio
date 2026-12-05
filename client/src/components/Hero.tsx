@@ -66,14 +66,14 @@ export default function Hero() {
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] text-white font-medium px-6 py-3.5 hover:brightness-110 shadow-sm transition-all"
               >
-                View selected work <FiArrowUpRight size={18} />
+                View selected work <FiArrowUpRight size={18} aria-hidden="true" />
               </a>
               <a
                 href={profile.resumeUrl}
                 download
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] font-medium px-6 py-3.5 hover:border-[var(--color-text)] shadow-sm transition-all"
               >
-                Download resume <FiArrowUpRight size={18} />
+                Download resume <FiArrowUpRight size={18} aria-hidden="true" />
               </a>
             </motion.div>
           </div>
@@ -138,7 +138,7 @@ export default function Hero() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[var(--color-muted)] hover:text-[var(--color-accent)] transition-colors"
         aria-label="Scroll to about"
       >
-        <FiArrowDown />
+        <FiArrowDown aria-hidden="true" />
       </motion.a>
     </section>
   );

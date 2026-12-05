@@ -150,7 +150,7 @@ export default function Projects() {
                     onClick={(e) => openModal(proj, e.currentTarget)}
                     className="inline-flex items-center gap-1.5 text-[var(--color-text)] hover:text-[var(--color-accent)] transition font-mono text-xs tracking-wider uppercase cursor-pointer"
                   >
-                    View case study <FiArrowUpRight />
+                    View case study <FiArrowUpRight aria-hidden="true" />
                   </button>
 
                   {proj.github && (
@@ -160,7 +160,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-text)] transition font-mono text-xs tracking-wider uppercase"
                     >
-                      <FiGithub size={14} /> GITHUB
+                      <FiGithub size={14} aria-hidden="true" /> GITHUB
                     </a>
                   )}
 
@@ -171,7 +171,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-text)] transition font-mono text-xs tracking-wider uppercase"
                     >
-                      <FiArrowUpRight size={14} /> LIVE
+                      <FiArrowUpRight size={14} aria-hidden="true" /> LIVE
                     </a>
                   )}
                 </div>

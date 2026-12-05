@@ -63,7 +63,7 @@ export default function Contact() {
                 href={`mailto:${profile.email}`}
                 className="inline-flex items-center gap-3 text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] transition"
               >
-                <FiMail size={16} />
+                <FiMail size={16} aria-hidden="true" />
                 <span>Email me</span>
               </a>
             </div>
@@ -74,7 +74,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] transition"
               >
-                <FiGithub size={16} />
+                <FiGithub size={16} aria-hidden="true" />
                 <span>GitHub</span>
               </a>
             </div>
@@ -85,7 +85,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 text-sm text-[var(--color-muted)] hover:text-[var(--color-text)] transition"
               >
-                <FiLinkedin size={16} />
+                <FiLinkedin size={16} aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
             </div>

@@ -108,10 +108,10 @@ export default function Navbar() {
           <a
             href={profile.resumeUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors"
           >
-            RESUME <FiArrowUpRight size={14} />
+            RESUME <FiArrowUpRight size={14} aria-hidden="true" />
           </a>
 
           {/* Theme Toggle Button */}
@@ -121,7 +121,7 @@ export default function Navbar() {
             aria-label="Toggle theme"
             title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
           >
-            {theme === "light" ? <FiMoon size={15} /> : <FiSun size={15} />}
+            {theme === "light" ? <FiMoon size={15} aria-hidden="true" /> : <FiSun size={15} aria-hidden="true" />}
           </button>
         </div>
 
@@ -132,7 +132,7 @@ export default function Navbar() {
             className="p-2 border border-[var(--color-border)] rounded-lg text-[var(--color-muted)] bg-[var(--color-surface)]"
             aria-label="Toggle theme"
           >
-            {theme === "light" ? <FiMoon size={14} /> : <FiSun size={14} />}
+            {theme === "light" ? <FiMoon size={14} aria-hidden="true" /> : <FiSun size={14} aria-hidden="true" />}
           </button>
 
           <button
@@ -169,11 +169,11 @@ export default function Navbar() {
               <a
                 href={profile.resumeUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[var(--color-accent)]"
                 onClick={() => setOpen(false)}
               >
-                RESUME <FiArrowUpRight size={14} />
+                RESUME <FiArrowUpRight size={14} aria-hidden="true" />
               </a>
             </li>
           </motion.ul>

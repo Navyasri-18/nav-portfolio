@@ -94,7 +94,7 @@ export const profile = {
 export const stats: StatItem[] = [
   { value: "02", label: "INTERNSHIPS" },
   { value: "03", label: "SELECTED BUILDS" },
-  { value: "150+", label: "TEST CASES AUTOMATED" },
+  { value: "150+", label: "TEST CASES COVERED" },
   { value: "9.33", label: "CURRENT CGPA" },
 ];
 
@@ -125,12 +125,12 @@ export const aboutSpecs: AboutSpec[] = [
 
 export const experience: ExperienceItem[] = [
   {
-    role: "Software Engineer Intern",
+    role: "QA Automation Intern",
     company: "RealPage, Inc. · Team Automation POD",
     location: "Hyderabad · Revenue Management / Asset Optimization",
     period: "JUN 2026 — PRESENT",
     points: [
-      "Contributed to automated regression testing for AIRM Settings New UI (1 suite) and Floor Plan Parameters across ListView (4 suites) and PageView (9 suites), covering 14 regression suites and 150+ test cases.",
+      "Contributed to automated regression testing for AIRM Settings New UI (1 suite) and Floor Plan Parameters across ListView (4 suites) and PageView (9 suites), working on and stabilizing 150+ test cases across 14 regression suites.",
       "Used Java, Selenium, and TestNG to debug automation failures, resolve locator and test-data issues, and improve script stability across regression suites.",
     ],
   },
@@ -140,8 +140,7 @@ export const experience: ExperienceItem[] = [
     location: "Hyderabad",
     period: "MAR 2026 — JUN 2026",
     points: [
-      "Contributed to frontend development using React 18, TypeScript, and Vite for a Compliance Management System and SeedSphere.",
-      "Built and refined user-facing interface components and structured data-tracking workflows.",
+      "Contributed to frontend development using React 18, TypeScript, and Vite, building and refining user-facing components for a Compliance Management System and SeedSphere.",
     ],
   },
 ];
@@ -165,26 +164,26 @@ export const projects: ProjectItem[] = [
     github: "https://github.com/Navyasri-18/DevConnect",
     demonstrates:
       "Real-time collaboration, third-party API integration, JWT authentication, and accessible interface engineering.",
-    deploymentStatus: "Deployed on Sevalla + Cloud Infrastructure",
+    deploymentStatus: "Previously deployed on Sevalla (MERN stack)",
   },
   {
     index: "02",
     category: "PERSONALISED LEARNING SYSTEM",
     title: "LearnAI",
     description:
-      "Contributed to the frontend development of an AI-powered learning platform, building the user interface and integrating the resume-based skill-gap and personalized roadmap experience.",
+      "Contributed to the frontend development of an AI-powered learning platform, building the interface for resume-based skill-gap analysis and personalized learning roadmaps.",
     codeSnippet: 'const project = "LearnAI";',
     codeComment: "// Zignasa2k25 hackathon project",
     points: [
-      "Built the frontend for an AI learning platform supporting resume-based skill-gap insights and 4-week personalized roadmap views.",
-      "Designed an animated, progress-trackable roadmap UI with weekly cards and a resume-aware AI chat interface.",
-      "Delivered as part of Zignasa2k25 Hackathon and deployed on Vercel.",
+      "Built the frontend user interface for an AI learning platform supporting resume-based skill-gap analysis and 4-week personalized roadmap views.",
+      "Designed an animated, progress-trackable roadmap UI with weekly cards and a chat interface.",
+      "Built the React, Vite, Tailwind CSS, Zustand, and Framer Motion frontend for the Zignasa2k25 Hackathon submission.",
     ],
     tags: ["React", "OpenAI API", "Zustand", "Framer Motion"],
     live: "https://learn-ai-hackathon.vercel.app",
     github: "https://github.com/Navyasri-18/Zignasa-Hackathon-25",
     demonstrates:
-      "Frontend UI architecture with React and Vite, interactive roadmap views, state management with Zustand, and Framer Motion transitions.",
+      "Frontend UI development with React and Vite, interactive roadmap views, client state management with Zustand, and Framer Motion transitions.",
     deploymentStatus: "Deployed on Vercel",
   },
   {

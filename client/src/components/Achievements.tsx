@@ -1,46 +1,13 @@
-import { FiCheck, FiGithub } from "react-icons/fi";
+import { FiCheck } from "react-icons/fi";
 import Reveal from "./Reveal";
-import { achievements, education, profile } from "../data/portfolio";
+import { achievements, education } from "../data/portfolio";
 
 export default function Achievements() {
   return (
     <section id="achievements" className="py-24 px-6 border-t border-[var(--color-border)]">
-      <div className="max-w-6xl mx-auto space-y-16">
-        {/* Public Profile Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div>
-            <Reveal>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--color-muted)] mb-3">
-                GITHUB PROFILE · NAVYASRI-18
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.05}>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[var(--color-text)]">
-                Open work,{" "}
-                <span className="text-[var(--color-accent)] block">in public.</span>
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--color-muted)] mt-3">
-                Explore my repositories and technical work.
-              </p>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.1}>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[var(--color-border)] hover:border-[var(--color-accent)] bg-[var(--color-surface)]/60 text-sm font-medium transition text-[var(--color-text)]"
-            >
-              <FiGithub size={16} aria-hidden="true" />
-              <span>View GitHub profile</span>
-            </a>
-          </Reveal>
-        </div>
-
+      <div className="max-w-6xl mx-auto">
         {/* Education & Credentials 2-Col Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 pt-4">
+        <div className="grid lg:grid-cols-2 gap-12">
           {/* Education */}
           <Reveal delay={0.1}>
             <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-accent)] block mb-6">

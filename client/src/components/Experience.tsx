@@ -14,7 +14,7 @@ export default function Experience() {
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight mb-4 text-[var(--color-text)]">
             Learning by shipping.
           </h2>
-          <p className="text-base sm:text-lg text-[var(--color-muted)] max-w-2xl mb-16">
+          <p className="text-base sm:text-lg text-[var(--color-muted)] mb-16">
             Hands-on roles across enterprise quality engineering and full-stack product development.
           </p>
         </Reveal>

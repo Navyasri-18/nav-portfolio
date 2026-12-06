@@ -94,7 +94,7 @@ export const profile = {
 export const stats: StatItem[] = [
   { value: "02", label: "INTERNSHIPS" },
   { value: "03", label: "SELECTED BUILDS" },
-  { value: "150+", label: "TEST CASES COVERED" },
+  { value: "90+", label: "LEETCODE PROBLEMS SOLVED" },
   { value: "9.33", label: "CURRENT CGPA" },
 ];
 
@@ -126,12 +126,12 @@ export const aboutSpecs: AboutSpec[] = [
 export const experience: ExperienceItem[] = [
   {
     role: "QA Automation Intern",
-    company: "RealPage, Inc. · Team Automation POD",
-    location: "Hyderabad · Revenue Management / Asset Optimization",
+    company: "RealPage, Inc.",
+    location: "Hyderabad",
     period: "JUN 2026 — PRESENT",
     points: [
-      "Contributed to automated regression testing for AIRM Settings New UI (1 suite) and Floor Plan Parameters across ListView (4 suites) and PageView (9 suites), working on and stabilizing 150+ test cases across 14 regression suites.",
-      "Used Java, Selenium, and TestNG to debug automation failures, resolve locator and test-data issues, and improve script stability across regression suites.",
+      "Contribute to ongoing automation testing for RealPage's AIRM (Artificial Intelligence Revenue Management) and YieldStar products, supporting the migration of existing automation suites to the new Angular Material UI while validating existing functionality.",
+      "Fixed and stabilized 200+ automation test cases by investigating dynamic elements, locator changes, timing issues, and UI-related failures. Applied root-cause analysis and targeted fixes, validating results to maintain reliable regression execution.",
     ],
   },
   {
@@ -140,7 +140,8 @@ export const experience: ExperienceItem[] = [
     location: "Hyderabad",
     period: "MAR 2026 — JUN 2026",
     points: [
-      "Contributed to frontend development using React 18, TypeScript, and Vite, building and refining user-facing components for a Compliance Management System and SeedSphere.",
+      "Contributed to the development of a Compliance Management System and SeedSphere, building user-facing features with React 18, TypeScript, and Vite.",
+      "Developed and refined frontend components and application workflows, supporting structured data tracking and improving the usability of key platform features.",
     ],
   },
 ];

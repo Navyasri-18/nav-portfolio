@@ -66,7 +66,7 @@ export default function Projects() {
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight mb-4 text-[var(--color-text)]">
             Ideas, made tangible.
           </h2>
-          <p className="text-base sm:text-lg text-[var(--color-muted)] max-w-2xl mb-16">
+          <p className="text-base sm:text-lg text-[var(--color-muted)] mb-16">
             A small selection of systems I've designed, built, and brought closer to production.
           </p>
         </Reveal>
